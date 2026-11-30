@@ -27,8 +27,7 @@ public class DataSetDAO extends AbstractDAO<Dataset, Long> {
 		try {
 			entity = session.get(Dataset.class, id);
 		} catch (Exception e) {
-			logger.info(e.getMessage());
-			logger.error(e.toString());
+			logger.error("Failed to fetch dataset {}", id, e);
 		} finally {
 			session.close();
 		}

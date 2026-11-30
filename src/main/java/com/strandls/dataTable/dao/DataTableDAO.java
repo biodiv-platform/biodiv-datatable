@@ -33,10 +33,11 @@ public class DataTableDAO extends AbstractDAO<DataTable, Long> {
 		DataTable entity = null;
 		try {
 			entity = session.get(DataTable.class, id);
-			entity = Boolean.FALSE.equals(entity.getIsRemoved()) ? entity : null;
+			if (entity != null && !Boolean.FALSE.equals(entity.getIsRemoved())) {
+				entity = null;
+			}
 		} catch (Exception e) {
-			logger.info(e.getMessage());
-			logger.error(e.toString());
+			logger.error("Failed to fetch dataTable {}", id, e);
 		} finally {
 			session.close();
 		}
